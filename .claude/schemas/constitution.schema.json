@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://cc-devflow.claude/.claude/schemas/constitution.schema.json",
-  "title": "Devflow Constitution Tracking",
+  "$id": "https://cc-opflow.claude/.claude/schemas/constitution.schema.json",
+  "title": "OpFlow Constitution Tracking",
   "type": "object",
   "required": [
     "articles"

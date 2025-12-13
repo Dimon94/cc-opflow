@@ -17,21 +17,21 @@
 ### 分支命名规范
 
 ```bash
-# 需求功能分支
-feature/REQ-{id}-{title-slug}
-例如: feature/REQ-123-支持用户下单
+# 运营活动分支
+op/CAMP-{id}-{name-slug}
+例如: op/CAMP-001-q1-buildinpublic
 
-# Epic 分支 (大型功能)
-epic/REQ-{id}-{epic-name-slug}
-例如: epic/REQ-100-用户管理系统
+# 内容包分支（可选）
+content/CAMP-{id}-{content-id}
+例如: content/CAMP-001-W01-POST-001
 
-# 修复分支
-fix/REQ-{id}-{issue-slug}
-例如: fix/REQ-125-修复支付bug
+# 修复分支（脚本/文档/流程修正）
+fix/CAMP-{id}-{issue-slug}
+例如: fix/CAMP-001-fix-calendar-format
 
-# 热修复分支
-hotfix/REQ-{id}-{critical-issue-slug}
-例如: hotfix/REQ-130-修复安全漏洞
+# 热修复分支（紧急内容/流程修正）
+hotfix/CAMP-{id}-{critical-issue-slug}
+例如: hotfix/CAMP-001-fix-constitution-violation
 ```
 
 **分支类型定义**:
@@ -47,9 +47,9 @@ hotfix/REQ-{id}-{critical-issue-slug}
 ```bash
 # 分支创建前的必要检查
 pre_branch_check() {
-    local req_id="$1"
+    local camp_id="$1"
     local title="$2"
-    local branch_type="${3:-feature}"
+    local branch_type="${3:-op}"
 
     echo "🔍 执行分支创建前检查..."
 
@@ -68,7 +68,7 @@ pre_branch_check() {
     fi
 
     # 3. 检查分支是否已存在
-    local branch_name="${branch_type}/REQ-${req_id}-$(echo "$title" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9\-]//g')"
+    local branch_name="${branch_type}/${camp_id}-$(echo "$title" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9\\-]//g')"
     if git show-ref --verify --quiet "refs/heads/$branch_name"; then
         echo "❌ 分支已存在: $branch_name"
         return 1
@@ -87,18 +87,18 @@ pre_branch_check() {
 
 ```bash
 # 创建需求分支
-create_requirement_branch() {
-    local req_id="$1"
+create_campaign_branch() {
+    local camp_id="$1"
     local title="$2"
-    local branch_type="${3:-feature}"
+    local branch_type="${3:-op}"
 
     # 执行前置检查
-    if ! pre_branch_check "$req_id" "$title" "$branch_type"; then
+    if ! pre_branch_check "$camp_id" "$title" "$branch_type"; then
         return 1
     fi
 
     # 生成分支名
-    local branch_name="${branch_type}/REQ-${req_id}-$(echo "$title" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9\-]//g')"
+    local branch_name="${branch_type}/${camp_id}-$(echo "$title" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9\\-]//g')"
 
     echo "🌿 创建分支: $branch_name"
 
@@ -107,7 +107,7 @@ create_requirement_branch() {
         echo "✅ 分支创建成功"
 
         # 创建分支信息文件
-        create_branch_info "$req_id" "$title" "$branch_name"
+        create_branch_info "$camp_id" "$title" "$branch_name"
 
         # 推送到远程
         git push -u origin "$branch_name"
@@ -125,9 +125,9 @@ create_requirement_branch() {
 {type}({req_id}): {description} - {details}
 
 # 例如:
-feat(REQ-123): 实现用户登录接口 - 添加JWT认证和密码加密
-fix(REQ-124): 修复订单状态更新bug - 处理并发更新冲突
-docs(REQ-125): 更新API文档 - 添加新增接口的说明
+docs(CAMP-001): add research and calendar
+docs(CAMP-001): add outline and draft for W01-POST-001
+fix(CAMP-001): adjust opflow scripts output
 ```
 
 **提交类型**:
@@ -426,8 +426,8 @@ pre_merge_check() {
 
     # 3. 检查必要文件
     local required_files=(
-        "devflow/requirements/${req_id}/PRD.md"
-        "devflow/requirements/${req_id}/EPIC.md"
+        "opflow/campaigns/${camp_id}/RESEARCH.md"
+        "opflow/campaigns/${camp_id}/CALENDAR.md"
     )
 
     for file in "${required_files[@]}"; do
@@ -576,11 +576,11 @@ check_rate_limit() {
 
 ### 状态文件格式
 ```yaml
-# devflow/requirements/REQ-123/branch-info.yml
+# opflow/campaigns/CAMP-001/branch-info.yml
 branch_info:
-  req_id: "REQ-123"
+  camp_id: "CAMP-001"
   title: "支持用户下单"
-  branch_name: "feature/REQ-123-支持用户下单"
+  branch_name: "op/CAMP-001-q1-buildinpublic"
   created_at: "2024-01-24T10:30:00Z"
   base_branch: "main"
   status: "active"  # active, merged, closed, deleted
@@ -588,7 +588,7 @@ branch_info:
 
 commits:
   - hash: "abc123def"
-    message: "feat(REQ-123): 实现用户下单接口"
+    message: "docs(CAMP-001): add research and calendar"
     time: "2024-01-24T14:20:00Z"
 ```
 

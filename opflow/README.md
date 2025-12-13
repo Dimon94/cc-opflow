@@ -37,7 +37,7 @@ opflow/
 
 ## 脚本调用
 
-CC-OpFlow 使用脚本生成工作区结构 (参考 cc-devflow 模式):
+CC-OpFlow 使用脚本生成工作区结构（由本仓库 `.claude/scripts/` 驱动）:
 
 | 脚本 | 用途 |
 |------|------|

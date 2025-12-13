@@ -193,7 +193,7 @@ $ /core-guidelines
 /core-architecture
 ```
 
-这会重新生成 `devflow/ARCHITECTURE.md`，包括最新的：
+这会重新生成 `docs/design/CC-OpFlow_Design_Document.md`（或你的架构文档），包括最新的：
 - 技术架构图
 - 模块结构图
 - 功能架构图

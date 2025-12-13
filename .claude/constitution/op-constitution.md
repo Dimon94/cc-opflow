@@ -3,7 +3,7 @@
 > **Version**: v1.0.0
 > **Effective Date**: 2025-12-12
 > **Status**: Active
-> **Base System**: cc-devflow Constitution v2.0.0
+> **Base System**: CC-OpFlow Constitution
 > **Target**: hit-refresh Operations (Build in Public + Content Marketing)
 
 ---

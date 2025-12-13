@@ -7,7 +7,7 @@
  * 功能: 在文件编辑前检查 Guardrail Skills 的触发条件
  *      如果匹配到 guardrail 且 enforcement="block"，返回 exit code 2 阻止操作
  *
- * 集成: devflow-tdd-enforcer, constitution-guardian
+ * 集成: op-guardrails（例如：宪法/语气护栏）
  *
  * Exit Codes:
  *   0 - Allow (no violations)
@@ -76,8 +76,8 @@ interface Violation {
  * 将绝对路径转为相对于项目根目录的路径
  *
  * @example
- * normalizeFilePath('/Users/dimon/cc-devflow/devflow/requirements/REQ-001/TASKS.md', '/Users/dimon/cc-devflow')
- * // → 'devflow/requirements/REQ-001/TASKS.md'
+ * normalizeFilePath('/Users/dimon/cc-opflow/opflow/campaigns/CAMP-001/TASKS.md', '/Users/dimon/cc-opflow')
+ * // → 'opflow/campaigns/CAMP-001/TASKS.md'
  */
 function normalizeFilePath(filePath: string, projectRoot: string): string {
     // 如果是绝对路径且在项目内，转为相对路径
@@ -102,7 +102,7 @@ function normalizeFilePath(filePath: string, projectRoot: string): string {
  * 正确顺序: "foo.md".escape().replace(星号→点星) → "foo\.md" (点匹配字面点号 ✓)
  *
  * @example
- * matchesPath('devflow/requirements/REQ-001/TASKS.md', 'devflow/requirements/双星/TASKS.md')
+ * matchesPath('opflow/campaigns/CAMP-001/TASKS.md', 'opflow/campaigns/**/TASKS.md')
  * // → true
  */
 function matchesPath(filePath: string, pattern: string): boolean {

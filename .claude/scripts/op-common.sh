@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Common functions and variables for CC-OpFlow scripts
-# Based on cc-devflow/scripts/common.sh patterns
+# Design note: shared utilities for all CC-OpFlow scripts
 
 # =============================================================================
 # Beijing Time Functions (统一北京时间格式)

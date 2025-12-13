@@ -2,7 +2,7 @@
 
 ## 概述
 
-cc-devflow 系统中的所有日期时间操作都必须遵循统一的处理规则，确保时间信息的准确性和一致性。
+CC-OpFlow 中的所有日期时间操作都必须遵循统一的处理规则，确保时间信息的准确性和一致性。
 
 ## 核心原则
 
@@ -339,7 +339,7 @@ get_commit_timestamp() {
 # 分析提交历史时间
 analyze_commit_timeline() {
     local req_id="$1"
-    local output_file="devflow/requirements/${req_id}/timeline.md"
+    local output_file="opflow/campaigns/${camp_id}/timeline.md"
 
     cat > "$output_file" << EOF
 # 需求开发时间线

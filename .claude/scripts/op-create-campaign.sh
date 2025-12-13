@@ -3,7 +3,7 @@
 # Create new campaign structure for CC-OpFlow
 #
 # This script initializes a new campaign directory structure.
-# Based on cc-devflow's create-requirement.sh design.
+# Design note: follow the same "fail fast" scaffolding pattern used across this repo.
 #
 # Usage: ./create-campaign.sh [CAMP_ID] [OPTIONS]
 #

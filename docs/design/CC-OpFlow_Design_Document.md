@@ -2,7 +2,7 @@
 
 > **Version**: v1.1.0 (Final Design)
 > **Date**: 2025-12-12
-> **Base System**: cc-devflow architecture
+> **Base System**: CC-OpFlow architecture
 > **Target**: hit-refresh Operations (Build in Public + Content Marketing)
 
 ---

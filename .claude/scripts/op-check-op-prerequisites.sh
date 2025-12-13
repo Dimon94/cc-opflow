@@ -3,7 +3,7 @@
 # Check prerequisites for CC-OpFlow operations
 #
 # This script validates the environment and returns path information.
-# Based on cc-devflow's check-prerequisites.sh design.
+# Design note: follow the same "fail fast" prerequisites pattern used across this repo.
 #
 # Usage: ./check-op-prerequisites.sh [OPTIONS]
 #

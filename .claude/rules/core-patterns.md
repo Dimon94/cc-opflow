@@ -1,4 +1,4 @@
-# CC-DevFlow 核心模式
+# CC-OpFlow 核心模式
 
 > **类型**: 核心约定 (Core Conventions)
 > **适用**: 所有命令、脚本和子代理
@@ -50,19 +50,19 @@ run_tests() {
 
 ```bash
 # ✅ 清晰的错误消息
-validate_requirement_id() {
-    local req_id="$1"
+validate_campaign_id() {
+    local camp_id="$1"
 
-    if [ -z "$req_id" ]; then
-        echo "❌ 需求ID不能为空"
-        echo "   用法: /flow-new \"REQ-123|标题|URL\""
+    if [ -z "$camp_id" ]; then
+        echo "❌ Campaign ID 不能为空"
+        echo "   用法: /op-new \"CAMP-001|Campaign Name|Topic\""
         return 1
     fi
 
-    if ! echo "$req_id" | grep -q "^REQ-[0-9]\+$"; then
-        echo "❌ 需求ID格式错误: $req_id"
-        echo "   正确格式: REQ-123 (REQ- 前缀 + 数字)"
-        echo "   示例: REQ-001, REQ-999"
+    if ! echo "$camp_id" | grep -q "^CAMP-[0-9]\+$"; then
+        echo "❌ Campaign ID 格式错误: $camp_id"
+        echo "   正确格式: CAMP-001 (CAMP- 前缀 + 数字)"
+        echo "   示例: CAMP-001, CAMP-999"
         return 1
     fi
 }
@@ -75,7 +75,7 @@ validate_requirement_id() {
 # ✅ 简洁的成功输出
 create_prd() {
     # 内部处理...
-    echo "✅ PRD 已生成: devflow/requirements/${req_id}/PRD.md"
+    echo "✅ RESEARCH 已生成: opflow/campaigns/${camp_id}/RESEARCH.md"
 }
 
 # ❌ 冗余输出 (显示每个中间步骤: "开始创建...", "检查模板...", "模板检查通过"...)
@@ -349,7 +349,7 @@ log_event() {
 }
 
 # 使用示例
-log_event "INFO" "PRD生成完成" "REQ-123"
+log_event "INFO" "RESEARCH 生成完成" "CAMP-001"
 log_event "ERROR" "文件写入失败" "path=/tmp/test.md"
 ```
 
@@ -386,7 +386,7 @@ get_config() {
 }
 
 # 使用示例
-TIMEOUT=$(get_config "FLOW_TIMEOUT" "300")
+TIMEOUT=$(get_config "OPFLOW_TIMEOUT" "300")
 ```
 
 ---
@@ -413,4 +413,4 @@ TIMEOUT=$(get_config "FLOW_TIMEOUT" "300")
 
 ---
 
-**注意**: 这些模式是 CC-DevFlow 特有的技术实现细节。所有质量标准、安全原则、架构约束已在 Constitution 中定义,不在此重复。
+**注意**: 这些模式是 CC-OpFlow 的技术实现细节。所有质量标准、安全原则、架构约束已在 Constitution 中定义,不在此重复。
